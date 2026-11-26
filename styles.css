@@ -418,3 +418,5 @@ nav{font-size:12px}
 .vigil-quote::after{content:'”';margin-left:.08em;color:var(--green)}
 .vigil-tr{margin:14px 0 0;font:14px/1.7 var(--mono);color:var(--muted)}
 .vigil-tr:empty{display:none}
+
+@media(max-width:640px){.header-inner nav{flex-wrap:wrap}}

@@ -27,3 +27,9 @@ Tanıtım terminali ve proje görselleri ilgili GitHub README dosyalarındaki ö
 ## Arayüz özellikleri
 
 Projeler Analiz, Gizlilik ve Kod güvenliği alanlarına göre filtrelenebilir. Tanıtım terminalindeki düğme, sitedeki animasyonları durdurur veya yeniden başlatır. İşletim sisteminin hareketi azalt tercihi otomatik olarak uygulanır. JavaScript kapalıyken tüm projeler ve gezinme bağlantıları kullanılabilir.
+
+## Malware Atlas
+
+Ana menüdeki **Malware Atlas** bağlantısı, MITRE ATT&CK Enterprise kayıtlarında ad, takma ad veya kimlikle arama yapar. Platform ve davranış filtreleri tarayıcıda çalışır. Dağılım grafiği filtrelenen kayıtların davranış kategorilerini özetler. İki aile seçerek MITRE’de belgelenen ortak ve farklı davranış kategorilerini karşılaştırabilirsin. Arama, filtreler ve karşılaştırma seçimi URL’ye yazıldığı için görünüm bağlantıyla paylaşılabilir.
+
+Yerel demo için depo kökünde `python -m http.server 8000` çalıştır ve `http://localhost:8000/malware-atlas/` adresini aç. Kataloğu yenilemek için internet bağlantısıyla `python scripts/update_malware_atlas.py` çalıştır. Betik malware kayıtlarını MITRE TAXII API'sinden, davranış ilişkilerini resmî ATT&CK STIX verisinden alır ve `malware-atlas/catalog.json` dosyasına yazar. Yeni veri, bu dosyanın sonraki Pages yayınında görünür.
