@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=black-2">
-  <script src="./i18n.js?v=mesa" defer></script>
-  <script src="./script.js?v=black-2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=dyn-1">
+  <script src="./i18n.js?v=dyn-1" defer></script>
+  <script src="./script.js?v=dyn-1" defer></script>
 </head>
 <body>
   <div class="bg-fx" aria-hidden="true">
@@ -53,8 +53,8 @@
         <p class="hero-description" data-i18n="hero.desc">Siber güvenlik, Linux sistemleri ve güvenli yazılım geliştirme üzerine çalışıyorum. OSINT, dosya analizi ve e-posta güvenliği için açık kaynak araçlar geliştiriyorum.</p>
         <div class="hero-actions"><a class="button button-primary" href="#projects" data-i18n="hero.cta1">Projelerimi keşfet <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#about" data-i18n="hero.cta2">Beni tanı <span aria-hidden="true">↓</span></a></div>
         <dl class="hero-stats">
-          <div><dt data-i18n="stat.repos">Açık kaynak repo</dt><dd>23</dd></div>
-          <div><dt data-i18n="stat.labs">Öğrenme labı</dt><dd>07</dd></div>
+          <div><dt data-i18n="stat.repos">Açık kaynak repo</dt><dd data-gh-repos>23</dd></div>
+          <div><dt data-i18n="stat.labs">Öğrenme labı</dt><dd data-gh-labs>07</dd></div>
           <div><dt data-i18n="stat.focus">Odak</dt><dd>Sec<span>+</span>Dev</dd></div>
         </dl>
       </div>
@@ -134,7 +134,21 @@
     <section class="section container" id="repos" aria-labelledby="repos-title">
       <div class="section-label"><span class="section-index">04</span><span class="section-name" data-i18n="lab.repos">TÜM REPOLAR</span><span class="label-line" aria-hidden="true"></span><span class="section-marker" aria-hidden="true">+</span></div>
       <div class="section-heading projects-heading"><div><h2 id="repos-title" data-i18n="repos.h2">GitHub'daki diğer çalışmalarım<span class="green">.</span></h2><p data-i18n="repos.p">Savunma odaklı güvenlik araçlarından adım adım ilerleyen öğrenme laboratuvarlarına kadar, profilimdeki diğer açık kaynak repolar.</p></div><a class="inline-link" href="https://github.com/dRafaleD?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="link.github">GitHub'da gör <span aria-hidden="true">↗</span></a></div>
-      <div class="repo-toolbar" hidden><div class="project-filters" role="group" aria-label="Repoları türe göre filtrele" data-i18n-attr="aria-label:f.repos.aria"><button type="button" data-repo-filter="all" aria-pressed="true"><span data-i18n="f.all">Tümü</span> <span class="count">18</span></button><button type="button" data-repo-filter="tools" aria-pressed="false"><span data-i18n="f.tools">Güvenlik araçları</span> <span class="count">07</span></button><button type="button" data-repo-filter="labs" aria-pressed="false"><span data-i18n="f.labs">Öğrenme labları</span> <span class="count">07</span></button><button type="button" data-repo-filter="dev" aria-pressed="false"><span data-i18n="f.dev">Geliştirici araçları</span> <span class="count">03</span></button><button type="button" data-repo-filter="other" aria-pressed="false"><span data-i18n="f.other">Diğer</span> <span class="count">01</span></button></div></div>
+      <div class="repo-toolbar" hidden>
+        <div class="project-filters" role="group" aria-label="Repoları türe göre filtrele" data-i18n-attr="aria-label:f.repos.aria"><button type="button" data-repo-filter="all" aria-pressed="true"><span data-i18n="f.all">Tümü</span> <span class="count" data-repo-count="all">18</span></button><button type="button" data-repo-filter="tools" aria-pressed="false"><span data-i18n="f.tools">Güvenlik araçları</span> <span class="count" data-repo-count="tools">07</span></button><button type="button" data-repo-filter="labs" aria-pressed="false"><span data-i18n="f.labs">Öğrenme labları</span> <span class="count" data-repo-count="labs">07</span></button><button type="button" data-repo-filter="dev" aria-pressed="false"><span data-i18n="f.dev">Geliştirici araçları</span> <span class="count" data-repo-count="dev">03</span></button><button type="button" data-repo-filter="other" aria-pressed="false"><span data-i18n="f.other">Diğer</span> <span class="count" data-repo-count="other">01</span></button></div>
+        <div class="repo-controls">
+          <label class="repo-search">
+            <span class="sr-only" data-i18n="repo.search.label">Repo ara</span>
+            <input type="search" id="repo-search-input" placeholder="Repo ara..." autocomplete="off" data-i18n-attr="placeholder:repo.search.ph;aria-label:repo.search.label">
+          </label>
+          <select id="repo-sort-select" class="repo-sort" aria-label="Sıralama" data-i18n-attr="aria-label:repo.sort.aria">
+            <option value="updated" data-i18n="repo.sort.updated">Son güncellenen</option>
+            <option value="stars" data-i18n="repo.sort.stars">Yıldız</option>
+            <option value="name" data-i18n="repo.sort.name">A–Z</option>
+          </select>
+          <span class="gh-sync-badge" id="gh-sync-status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i> <span data-i18n="gh.syncing">GitHub bağlanıyor...</span></span>
+        </div>
+      </div>
       <div class="repo-grid">
         <a class="repo-card glow-card" data-group="tools" href="https://github.com/dRafaleD/Ravenscanner" target="_blank" rel="noopener noreferrer"><span class="repo-owner">dRafaleD /</span><div class="repo-title"><h3>Ravenscanner</h3><span class="repo-arrow" aria-hidden="true">↗</span></div><p data-i18n="r1.d">Linux için Rust ile yazılmış, savunma odaklı statik dosya triyaj CLI aracı.</p><div class="repo-meta"><span><i class="language-dot rust"></i> Rust</span><span data-i18n="rt.triage">DOSYA TRİYAJI</span></div></a>
         <a class="repo-card glow-card" data-group="tools" href="https://github.com/dRafaleD/StraceSpy" target="_blank" rel="noopener noreferrer"><span class="repo-owner">dRafaleD /</span><div class="repo-title"><h3>StraceSpy</h3><span class="repo-arrow" aria-hidden="true">↗</span></div><p data-i18n="r2.d">strace kayıtlarını güvenlik odaklı davranış özetlerine dönüştüren hafif bir Linux CLI aracı.</p><div class="repo-meta"><span><i class="language-dot rust"></i> Rust</span><span data-i18n="rt.behavior">DAVRANIŞ ANALİZİ</span></div></a>

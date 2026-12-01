@@ -420,3 +420,21 @@ nav{font-size:12px}
 .vigil-tr:empty{display:none}
 
 @media(max-width:640px){.header-inner nav{flex-wrap:wrap}}
+
+/* Dynamic GitHub repo controls & live badges */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.repo-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.repo-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.repo-search input,.repo-sort{background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;color:var(--text);font:400 13px/1.4 var(--mono);padding:8px 12px;transition:border-color .25s,box-shadow .25s}
+.repo-search input{width:200px}
+.repo-search input::placeholder{color:var(--muted)}
+.repo-search input:focus,.repo-sort:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 2px rgba(57,255,136,.15)}
+.repo-sort{cursor:pointer}
+.gh-sync-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--muted);font:500 11px/1 var(--mono);letter-spacing:.4px}
+.gh-sync-badge.is-live{border-color:rgba(57,255,136,.35);color:var(--green)}
+.gh-sync-badge .status-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.repo-live-stats{display:inline-flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);color:var(--muted)}
+.repo-live-stats .repo-stars{color:var(--green)}
+.repo-empty-state{grid-column:1/-1;padding:32px;text-align:center;border:1px dashed var(--line-strong);border-radius:6px;color:var(--muted);font:400 13px var(--mono)}
+.language-dot.go{background:#00add8}.language-dot.shell{background:#89e051}.language-dot.html{background:#e34c26}.language-dot.css{background:#563d7c}.language-dot.javascript{background:#f1e05a}.language-dot.cpp,.language-dot.csharp{background:#f34b7d}
+@media(max-width:720px){.repo-controls{width:100%}.repo-search{flex:1}.repo-search input{width:100%}}

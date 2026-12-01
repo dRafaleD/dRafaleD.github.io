@@ -131,6 +131,22 @@ const EN = {
   'motion.play': '<span aria-hidden="true">▷</span> Play animation',
   'count.one': '1 project',
   'count.many': '{n} projects',
+  'repo.search.label': 'Search repositories',
+  'repo.search.ph': 'Search repos...',
+  'repo.sort.aria': 'Sort repositories',
+  'repo.sort.updated': 'Recently updated',
+  'repo.sort.stars': 'Most stars',
+  'repo.sort.name': 'A–Z',
+  'gh.syncing': 'Syncing GitHub...',
+  'gh.live': 'GitHub live',
+  'gh.snapshot': 'Synced snapshot',
+  'gh.offline': 'Cached list',
+  'gh.updated.today': 'today',
+  'gh.updated.days': '{n}d ago',
+  'gh.updated.months': '{n}mo ago',
+  'gh.updated.years': '{n}y ago',
+  'gh.nodesc': 'Open-source repository on GitHub.',
+  'gh.empty': 'No matching repositories found.',
 };
 const META = {
   tr: { description: 'Eren Erdoğan — dRafaleD. Siber güvenlik, yazılım geliştirme ve açık kaynak projeleri üzerine kişisel alanım.', og: 'Eren Erdoğan — backend geliştirme öğrencisi. Siber güvenlik, Linux, OSINT, zararlı yazılım analizi ve açık kaynak projeleri.' },
@@ -141,6 +157,15 @@ const TR_ONLY = {
   'motion.play': '<span aria-hidden="true">▷</span> Animasyonu oynat',
   'count.one': '1 proje',
   'count.many': '{n} proje',
+  'gh.live': 'GitHub canlı',
+  'gh.snapshot': 'Güncel anlık görüntü',
+  'gh.offline': 'Önbellek listesi',
+  'gh.updated.today': 'bugün',
+  'gh.updated.days': '{n}g önce',
+  'gh.updated.months': '{n}ay önce',
+  'gh.updated.years': '{n}y önce',
+  'gh.nodesc': 'GitHub üzerindeki açık kaynak repo.',
+  'gh.empty': 'Eşleşen repo bulunamadı.',
 };
 
 const textNodes = [...document.querySelectorAll('[data-i18n]')];
